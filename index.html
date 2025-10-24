@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>The Drake Equation Calculator</title>
+    <!-- Link to CSS (internal for simplicity) -->
+    <style>
+        /* ===========================
+           General body styling
+           =========================== */
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            background: #f0f4f8; /* light background */
+            color: #333;
+        }
+
+        /* Main title */
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        /* Section styling */
+        section {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            transition: transform 0.2s;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Section subtitle */
+        h2 {
+            text-align: center;
+            color: #34495e;
+            margin-bottom: 15px;
+        }
+
+        /* Images */
+        img {
+            display: block;
+            margin: 10px auto;
+            max-width: 300px;
+            height: auto;
+        }
+
+        /* Input fields */
+        input[type="text"] {
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            width: 100px;
+            margin-right: 10px;
+        }
+
+        /* Buttons */
+        button {
+            padding: 10px 18px;
+            margin-top: 10px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Output text */
+        p {
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        span {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <!-- Main page title -->
+    <h1>The Drake Equation Calculator</h1>
+
+    <!-- Explanation section -->
+    <section>
+        <h2>About the Drake Equation</h2>
+        <p>The Drake Equation estimates the number of active, communicative extraterrestrial civilizations in the Milky Way galaxy.</p>
+        <img src="images/drake_equation.png" alt="Drake Equation Image">
+    </section>
+
+    <!-- Input section -->
+    <section>
+        <h2>Enter your values:</h2>
+        <p>Fill in the numbers for each factor:</p>
+        <div>R* (stars formed per year): <input type="text" id="Rstar"></div>
+        <div>fp (fraction of stars with planets): <input type="text" id="fp"></div>
+        <div>ne (planets that can support life per star): <input type="text" id="ne"></div>
+        <div>fl (fraction where life develops): <input type="text" id="fl"></div>
+        <div>fi (fraction with intelligent life): <input type="text" id="fi"></div>
+        <div>fc (fraction that communicates): <input type="text" id="fc"></div>
+        <div>L (length of time civilizations release signals in years): <input type="text" id="L"></div>
+
+        <button onclick="calculateDrake()">Calculate</button>
+        <p>The estimated number of civilizations is: <span id="drakeResult"></span></p>
+        <p id="drakeMeaning"></p>
+    </section>
+
+    <!-- JavaScript section -->
+    <script>
+        // Function to calculate the Drake Equation
+        function calculateDrake() {
+            // Get input values from the user
+            var Rstar = parseFloat(document.getElementById("Rstar").value);
+            var fp = parseFloat(document.getElementById("fp").value);
+            var ne = parseFloat(document.getElementById("ne").value);
+            var fl = parseFloat(document.getElementById("fl").value);
+            var fi = parseFloat(document.getElementById("fi").value);
+            var fc = parseFloat(document.getElementById("fc").value);
+            var L = parseFloat(document.getElementById("L").value);
+
+            // Calculate N = R* × fp × ne × fl × fi × fc × L
+            var N = Rstar * fp * ne * fl * fi * fc * L;
+
+            // Output the result
+            document.getElementById("drakeResult").innerHTML = N;
+
+            // Explain what it means
+            if(N > 1) {
+                document.getElementById("drakeMeaning").innerHTML = "This suggests there could be multiple civilizations in our galaxy capable of communicating.";
+            } else if(N > 0 && N <= 1) {
+                document.getElementById("drakeMeaning").innerHTML = "This suggests there could be at least one civilization in our galaxy capable of communicating.";
+            } else {
+                document.getElementById("drakeMeaning").innerHTML = "According to these inputs, there may be no detectable civilizations in our galaxy.";
+            }
+        }
+    </script>
+</body>
+</html>
